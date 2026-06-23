@@ -1,0 +1,293 @@
+Here is the upgraded, comprehensive edition of the **Sam_Schematics** single-file website.
+This version maximizes the "deadly, total control" aesthetic by introducing high-impact engineering slogans, operational mottos, precise performance metrics, and a dedicated interactive command terminal simulation that directly demonstrates your technical dominance to anyone visiting the page.
+### Updated index.html
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sam_Schematics | Hardware Domination & Full-Stack Systems</title>
+    <!-- Tailwind CSS for rapid, clean styling -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <!-- FontAwesome for sharp technical icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600;700&family=Inter:wght@400;700;900&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #040406;
+        }
+        .code-font {
+            font-family: 'Fira Code', monospace;
+        }
+        .glow-green {
+            text-shadow: 0 0 15px rgba(34, 197, 94, 0.7);
+        }
+        .glow-border {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .glow-border:hover {
+            box-shadow: 0 0 25px rgba(34, 197, 94, 0.2);
+            border-color: #22c55e;
+            transform: translateY(-2px);
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #040406;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #22c55e;
+            border-radius: 3px;
+        }
+    </style>
+</head>
+<body class="text-slate-300 antialiased selection:bg-green-500 selection:text-black">
+
+    <!-- Background Canvas for Interactive Particle Grid -->
+    <canvas id="matrixCanvas" class="fixed top-0 left-0 w-full h-full -z-10 opacity-15 pointer-events-none"></canvas>
+
+    <!-- Navigation Bar -->
+    <header class="fixed top-0 left-0 w-full z-50 bg-[#040406]/85 backdrop-blur-md border-b border-zinc-800/60 px-6 py-4">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <div class="h-3 w-3 bg-green-500 rounded-full animate-pulse shadow-[0_0_10px_#22c55e]"></div>
+                <span class="code-font font-bold tracking-wider text-xl text-white">SAM_SCHEMATICS_</span>
+            </div>
+            <nav class="hidden lg:flex gap-8 code-font text-xs tracking-wider">
+                <a href="#philosophy" class="hover:text-green-400 transition-colors">// 01. MOTTO_MANIFESTO</a>
+                <a href="#core" class="hover:text-green-400 transition-colors">// 02. CAPABILITIES</a>
+                <a href="#stack" class="hover:text-green-400 transition-colors">// 03. INFRASTRUCTURE</a>
+                <a href="#terminal" class="hover:text-green-400 transition-colors">// 04. INTERACTIVE_CORE</a>
+                <a href="#projects" class="hover:text-green-400 transition-colors">// 05. DEPLOYMENTS</a>
+                <a href="#intercept" class="hover:text-green-400 transition-colors">// 06. SECURE_LINK</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero / Absolute Dominance Frame -->
+    <section class="min-h-screen flex flex-col justify-center px-6 pt-24 max-w-7xl mx-auto relative">
+        <div class="absolute top-1/4 left-0 w-96 h-96 bg-green-500/5 rounded-full filter blur-3xl pointer-events-none"></div>
+        
+        <p class="code-font text-green-400 text-xs md:text-sm font-bold mb-4 tracking-widest uppercase bg-green-500/10 px-3 py-1 rounded border border-green-500/20 w-fit">
+            [ SYSTEM COMMAND: MASTER OPERATIONAL STATUS ACCREDITED ]
+        </p>
+        
+        <h1 class="text-4xl md:text-7xl lg:text-8xl font-black text-white tracking-tight leading-none mb-6 uppercase">
+            We Rule The Silicon. <br>
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-green-400 via-emerald-500 to-teal-500 glow-green">
+                We Dictate The Code.
+            </span>
+        </h1>
+        
+        <p class="text-zinc-400 text-base md:text-xl max-w-3xl mb-12 leading-relaxed">
+            Sam_Schematics is a high-integrity engineering house balancing absolute hardware precision with elite full-stack system architecture. From microscopic trace optimization to complex backend control pipelines, we build systems that cannot fail.
+        </p>
+
+        <!-- Live Telemetry Counters -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mb-12 border-y border-zinc-800/60 py-6 code-font">
+            <div>
+                <div class="text-white text-2xl font-bold text-green-400">0.00μs</div>
+                <div class="text-zinc-500 text-xs uppercase mt-1">Propagation Delay Tolerance</div>
+            </div>
+            <div>
+                <div class="text-white text-2xl font-bold text-green-400">Layer 4+</div>
+                <div class="text-zinc-500 text-xs uppercase mt-1">High-Speed Rigid Design</div>
+            </div>
+            <div>
+                <div class="text-white text-2xl font-bold text-green-400">100%</div>
+                <div class="text-zinc-500 text-xs uppercase mt-1">Trace Integrity Rate</div>
+            </div>
+            <div>
+                <div class="text-white text-2xl font-bold text-green-400">Bare-Metal</div>
+                <div class="text-zinc-500 text-xs uppercase mt-1">Software Fluidity</div>
+            </div>
+        </div>
+
+        <div class="flex flex-wrap gap-4">
+            <a href="#intercept" class="px-8 py-4 bg-gradient-to-r from-green-500 to-emerald-600 text-black font-bold tracking-wide code-font rounded uppercase hover:scale-105 transition-all shadow-[0_4px_25px_rgba(34,197,94,0.3)]">
+                Initiate Intercept
+            </a>
+            <a href="#terminal" class="px-8 py-4 border border-zinc-700 text-white font-bold tracking-wide code-font rounded uppercase hover:bg-zinc-900/40 transition-colors">
+                Access System Shell
+            </a>
+        </div>
+    </section>
+
+    <!-- Company Philosophy & Slogans -->
+    <section id="philosophy" class="py-24 bg-[#08090d] border-y border-zinc-900 px-6 scroll-mt-20">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-3 gap-12 items-center">
+            <div class="lg:col-span-1">
+                <div class="h-[1px] w-12 bg-green-500 mb-4"></div>
+                <h2 class="text-2xl md:text-4xl font-black text-white uppercase tracking-tight">The Core Manifestos</h2>
+                <p class="text-zinc-500 code-font mt-2 text-sm">// Operational laws guiding every design run.</p>
+            </div>
+            <div class="lg:col-span-2 grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="border-l-2 border-green-500 pl-6">
+                    <h3 class="text-lg font-bold text-white uppercase mb-2">"From Electron to Application"</h3>
+                    <p class="text-zinc-400 text-sm">We don’t just write scripts or connect pins. We bridge the structural chasm between physics and web infrastructure seamlessly.</p>
+                </div>
+                <div class="border-l-2 border-emerald-500 pl-6">
+                    <h3 class="text-lg font-bold text-white uppercase mb-2">"Absolute Signal Command"</h3>
+                    <p class="text-zinc-400 text-sm">High-speed designs demand ruthless optimization. We layout every line with parasitic mitigation and thermal stability engineered in by default.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Comprehensive Capabilities Matrix -->
+    <section id="core" class="py-32 px-6 max-w-7xl mx-auto scroll-mt-20">
+        <div class="mb-16 text-center md:text-left">
+            <h2 class="text-3xl md:text-5xl font-black text-white uppercase tracking-tight">Technical Directives Matrix</h2>
+            <p class="text-zinc-500 code-font mt-2 text-sm">// Deep capability overview of hardware deployment and digital control loops</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Domain 1 -->
+            <div class="bg-[#0b0c10] border border-zinc-800/80 p-8 rounded-lg glow-border group">
+                <div class="text-green-400 text-3xl mb-6"><i class="fa-solid fa-microchip"></i></div>
+                <h3 class="text-xl font-bold text-white mb-3 uppercase tracking-wide">High-Speed PCB Architecture</h3>
+                <p class="text-zinc-400 text-sm leading-relaxed">Multi-layer board design with strict routing topologies. Specialized in impedance matching, EMI/EMC compliance, and high-frequency noise mitigation across ultra-dense micro-layouts.</p>
+            </div>
+            <!-- Domain 2 -->
+            <div class="bg-[#0b0c10] border border-zinc-800/80 p-8 rounded-lg glow-border group">
+                <div class="text-green-400 text-3xl mb-6"><i class="fa-solid fa-bezier-curve"></i></div>
+                <h3 class="text-xl font-bold text-white mb-3 uppercase tracking-wide">Schematic Logic Generation</h3>
+                <p class="text-zinc-400 text-sm leading-relaxed">Developing mission-critical systemic schematics. Clean electrical hierarchy, optimized decoupling networks, and precise power rails calculated for extreme durability.</p>
+            </div>
+            <!-- Domain 3 -->
+            <div class="bg-[#0b0c10] border border-zinc-800/80 p-8 rounded-lg glow-border group">
+                <div class="text-green-400 text-3xl mb-6"><i class="fa-solid fa-bolt"></i></div>
+                <h3 class="text-xl font-bold text-white mb-3 uppercase tracking-wide">Advanced Silicon Restoration</h3>
+                <p class="text-zinc-400 text-sm leading-relaxed">Diagnostic troubleshooting of destroyed or shorted multi-layer logic paths. Utilizing deep schematic analysis to isolate down-to-component failures and execute precise component replacements.</p>
+            </div>
+            <!-- Domain 4 -->
+            <div class="bg-[#0b0c10] border border-zinc-800/80 p-8 rounded-lg glow-border group">
+                <div class="text-green-400 text-3xl mb-6"><i class="fa-solid fa-globe"></i></div>
+                <h3 class="text-xl font-bold text-white mb-3 uppercase tracking-wide">Enterprise Web Platforms</h3>
+                <p class="text-zinc-400 text-sm leading-relaxed">Architecting secure, lightning-fast web assets from scratch. Writing scalable object-oriented logic alongside clean relational storage models that manage automation pipelines effortlessly.</p>
+            </div>
+            <!-- Domain 5 -->
+            <div class="bg-[#0b0c10] border border-zinc-800/80 p-8 rounded-lg glow-border group">
+                <div class="text-green-400 text-3xl mb-6"><i class="fa-solid fa-terminal"></i></div>
+                <h3 class="text-xl font-bold text-white mb-3 uppercase tracking-wide">Firmware & Linux Environments</h3>
+                <p class="text-zinc-400 text-sm leading-relaxed">Programming registers directly on microcontrollers to handle sub-millisecond sensor updates, alongside configuring virtualization topologies and protected shell environments.</p>
+            </div>
+            <!-- Domain 6 -->
+            <div class="bg-[#0b0c10] border border-zinc-800/80 p-8 rounded-lg glow-border group">
+                <div class="text-green-400 text-3xl mb-6"><i class="fa-solid fa-chart-network"></i></div>
+                <h3 class="text-xl font-bold text-white mb-3 uppercase tracking-wide">Telemetry Monitoring Stacks</h3>
+                <p class="text-zinc-400 text-sm leading-relaxed">Building live dashboards parsing hardware sensor output. Mapping data streams across analytical modules to track complex assets or mobile assets instantly.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Unified Infrastructure & Stack Setup -->
+    <section id="stack" class="py-24 bg-[#08090d] border-y border-zinc-900 px-6 scroll-mt-20">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-black text-white uppercase tracking-wider">The Verified Stack</h2>
+                <p class="text-zinc-500 code-font text-sm mt-2">// Toolchains verified via stress testing and production environments</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 text-center code-font">
+                <div class="p-6 bg-[#040406] border border-zinc-800 rounded">
+                    <i class="fa-solid fa-compass-drafting text-green-400 text-2xl mb-3"></i>
+                    <div class="text-white font-bold mb-1 text-sm tracking-wide">EDA CIRCUITS</div>
+                    <p class="text-zinc-400 text-xs">Altium 365 / EasyEDA / Falstad Simulation / JLCPCB Layer Config</p>
+                </div>
+                <div class="p-6 bg-[#040406] border border-zinc-800 rounded">
+                    <i class="fa-solid fa-cpu text-green-400 text-2xl mb-3"></i>
+                    <div class="text-white font-bold mb-1 text-sm tracking-wide">EMBEDDED MCU</div>
+                    <p class="text-zinc-400 text-xs">STM32 Hardware HAL / ARM Cortex Architecture / AVR Registry Control</p>
+                </div>
+                <div class="p-6 bg-[#040406] border border-zinc-800 rounded">
+                    <i class="fa-solid fa-layer-group text-green-400 text-2xl mb-3"></i>
+                    <div class="text-white font-bold mb-1 text-sm tracking-wide">DIGITAL WEB CORE</div>
+                    <p class="text-zinc-400 text-xs">PHP Hypertext Engine / Relational SQL Layer / Modern JavaScript / Tailwind CAD</p>
+                </div>
+                <div class="p-6 bg-[#040406] border border-zinc-800 rounded">
+                    <i class="fa-solid fa-server text-green-400 text-2xl mb-3"></i>
+                    <div class="text-white font-bold mb-1 text-sm tracking-wide">ENVIRONMENTS</div>
+                    <p class="text-zinc-400 text-xs">Linux Administration Systems / Protected Virtual Nodes / Git Pipelines</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Terminal Command Simulation -->
+    <section id="terminal" class="py-24 max-w-5xl mx-auto px-6 scroll-mt-20">
+        <div class="bg-zinc-950 border border-zinc-800 rounded-lg shadow-2xl overflow-hidden">
+            <div class="bg-zinc-900 px-4 py-3 border-b border-zinc-800 flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                    <span class="w-3 h-3 rounded-full bg-red-500/80 inline-block"></span>
+                    <span class="w-3 h-3 rounded-full bg-yellow-500/80 inline-block"></span>
+                    <span class="w-3 h-3 rounded-full bg-green-500/80 inline-block"></span>
+                </div>
+                <span class="code-font text-xs text-zinc-500">core_kernel_shell.sh</span>
+                <div></div>
+            </div>
+            <div class="p-6 h-80 overflow-y-auto code-font text-sm text-green-400 space-y-4" id="terminalOutput">
+                <p class="text-zinc-500">[ SYSTEM INITIALIZATION COMPLETED SUCCESSFULY. ]</p>
+                <p class="text-white">root@sam_schematics:~# <span class="text-zinc-300">sys_audit --all-nodes</span></p>
+                <p class="text-emerald-500">
+                    &gt; Scanning physical traces... [OK] <br>
+                    &gt; Checking multi-layer impedance parameters... [MATCHED 50Ω DIFFERENTIAL] <br>
+                    &gt; Pinging core database web cluster... [ONLINE - RESPONSE 1.2ms]
+                </p>
+                <p class="text-zinc-400 animate-pulse">_ Ready to accept query commands below...</p>
+            </div>
+            <div class="bg-zinc-900/60 p-4 border-t border-zinc-800 flex items-center gap-2 code-font">
+                <span class="text-white text-sm">root@sam_schematics:~#</span>
+                <input type="text" id="terminalInput" class="bg-transparent text-green-400 focus:outline-none text-sm w-full" placeholder="Type 'help', 'hardware', or 'web' and hit enter..." onkeydown="processCommand(event)">
+            </div>
+        </div>
+    </section>
+
+    <!-- Production Deployments Architecture Showcase -->
+    <section id="projects" class="py-24 px-6 max-w-7xl mx-auto scroll-mt-20">
+        <div class="mb-16">
+            <div class="h-[1px] w-12 bg-green-500 mb-4"></div>
+            <h2 class="text-3xl md:text-5xl font-black text-white uppercase tracking-tight">Active Production Blueprints</h2>
+            <p class="text-zinc-500 code-font mt-2 text-sm">// Live architecture matrices validated under full production stress</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <!-- Platform 1 -->
+            <div class="bg-[#0b0c10] border border-zinc-800/80 rounded-lg p-8 flex flex-col justify-between glow-border">
+                <div>
+                    <div class="flex justify-between items-start mb-6">
+                        <span class="code-font text-xs text-green-400 uppercase tracking-widest">[ COMPLETED PRODUCTION ARTIFACT ]</span>
+                        <i class="fa-solid fa-network-wired text-zinc-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-white mb-3">SafariSync Telemetry Vector</h3>
+                    <p class="text-zinc-400 text-sm leading-relaxed mb-6">
+                        An enterprise system engineered to handle logistics and automated safety monitoring routines. Powered by an object-oriented PHP infrastructure built from scratch and connected to deep SQL tables. The complete deployment contains detailed operational specification handbooks documenting all systemic schemas.
+                    </p>
+                </div>
+                <div class="flex gap-2 flex-wrap">
+                    <span class="bg-zinc-900 text-zinc-400 code-font text-xs px-3 py-1 border border-zinc-800">Custom PHP Engines</span>
+                    <span class="bg-zinc-900 text-zinc-400 code-font text-xs px-3 py-1 border border-zinc-800">Relational DB Stacks</span>
+                    <span class="bg-zinc-900 text-zinc-400 code-font text-xs px-3 py-1 border border-zinc-800">System Handbooks</span>
+                </div>
+            </div>
+
+            <!-- Platform 2 -->
+            <div class="bg-[#0b0c10] border border-zinc-800/80 rounded-lg p-8 flex flex-col justify-between glow-border">
+                <div>
+                    <div class="flex justify-between items-start mb-6">
+                        <span class="code-font text-xs text-green-400 uppercase tracking-widest">[ ACTIVE LAB SANDBOX ]</span>
+                        <i class="fa-solid fa-shield-halved text-zinc-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-white mb-3">Defensive Virtualization Matrix</h3>
+                    <p class="text-zinc-400 text-sm leading-relaxed mb-6">
+                        An isolated kernel evaluation cluster designed to trace vulnerability surfaces and build defensive code scripts. Implements hardened operating configurations to test threat signatures without logic leakage or memory faults.
+                    </p>
+                </div>
+                <div class="flex gap-2 flex-wrap">
+                    <span class="bg-zinc-900 text-zinc-400 code-font text-xs px-3 py-1 border border-zinc-800">Kernel Security</span>
+                    <span class="bg-zinc-900 text-zinc-400 code-font text-xs px-3 py-1 border border-zinc-800">Virtual Nodes</span>
+                    <span class="bg-zinc-900 text-zinc-400 code-font text-xs px-3 py-1 border border-zinc-800">Threat Audi
